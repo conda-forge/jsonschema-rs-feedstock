@@ -1,9 +1,9 @@
+import json
+import os
 import sys
 from pathlib import Path
 from subprocess import call
-import os
 from typing import Any
-import json
 
 PYTHON_MIN = os.environ["PYTHON_MIN"]
 SP_DIR = Path(os.environ["SP_DIR"])
@@ -11,18 +11,19 @@ SP_DIR = Path(os.environ["SP_DIR"])
 IS_ABI3 = bool(json.loads(os.environ["IS_ABI3"].lower()))
 ABI3_EXT = "pyd" if os.name == "nt" else "abi3.so"
 
+TESTS = Path("src/crates/jsonschema-py/tests-py")
 
 UNLINK_TESTS = [
     # needs fixtures from `jsonschema` submodule (#28)
-    "crates/jsonschema-py/tests-py/test_annotation_suite.py",
+    "test_annotation_suite.py",
 ]
 
 NO_JS_TEST_PYO3 = ("import jsonschema_testsuite_pyo3", "# not packaged")
 
 PATCH_TESTS = {
     # needs unpackaged jsonschema_testsuite_pyo3 (#67)
-    "crates/jsonschema-py/tests-py/test_suite.py": [NO_JS_TEST_PYO3],
-    "crates/jsonschema-py/tests-py/conftest.py": [NO_JS_TEST_PYO3]
+    "test_suite.py": [NO_JS_TEST_PYO3],
+    "conftest.py": [NO_JS_TEST_PYO3],
 }
 
 SKIPS = [
@@ -46,13 +47,13 @@ PYTEST_ARGS = [
 
 def unlink_tests() -> int:
     for name in UNLINK_TESTS:
-        Path(name).unlink()
+        (TESTS / name).unlink()
     return 0
 
 
 def patch_tests() -> int:
     for name, patterns in PATCH_TESTS.items():
-        path = Path(name)
+        path = TESTS / name
         text = path.read_text(encoding="utf-8")
         for find, replace in patterns:
             text = text.replace(find, replace)
