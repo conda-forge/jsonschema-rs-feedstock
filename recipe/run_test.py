@@ -38,7 +38,7 @@ PYTEST_ARGS = [
     "-vv",
     "--tb=long",
     "--color=yes",
-    "crates/jsonschema-py",
+    "src/crates/jsonschema-py",
     "-k",
     f"""not ({" or ".join(SKIPS)})""",
 ]
