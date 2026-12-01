@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.63.2"
+  version: "0.64.0"
   python_check_max: "3.15"
   cargo_auditable_wrapper: cargo-auditable-wrapper.${{ "bat" if win else "sh" }}
 
@@ -11,8 +11,12 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/ae/6c/c744cf85d5c39b1a6144c71c8a16d611445a0a43a31acb2256881982197b/jsonschema_rs-${{ version }}.tar.gz
-  sha256: 958257f484816ac0c22fc1a2b7bf5e19f17247b687b7e90191114995960e9768
+  - target_directory: dist
+    url: https://files.pythonhosted.org/packages/source/j/jsonschema-rs/jsonschema_rs-${{ version }}.tar.gz
+    sha256: 2d14ea42931abde4e983960b212bdade7d005db9ca82c867e94ab35e777b0636
+  - target_directory: src
+    url: https://github.com/Stranger6667/jsonschema/archive/refs/tags/python-v${{ version }}.tar.gz
+    sha256: 5b671767781877ae0c1d493626887b5aeb9b1bcbe24c5aac99d1d6429e095ed0
 
 build:
   number: 0
@@ -32,6 +36,7 @@ build:
         else:
           - cp "${RECIPE_DIR}/${{ cargo_auditable_wrapper }}" "${BUILD_PREFIX}/bin/"
           - chmod 755 "${BUILD_PREFIX}/bin/${{ cargo_auditable_wrapper }}"
+      - cd dist
       - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
       - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
 
@@ -45,17 +50,19 @@ requirements:
   host:
     - maturin >=1.0,<2.0
     - pip
-    - python
     - if: is_abi3
       then:
         - python ${{ python_min }}.*
         - python-abi3
+      else:
+        - python
   run:
-    - python
     - if: is_abi3
       then:
         - python >=${{ python_min }}
         - python-abi3
+      else:
+        - python
 
 tests:
   - package_contents:
@@ -79,7 +86,7 @@ tests:
             - "*"
   - files:
       source:
-        - crates/jsonschema-py/tests-py/
+        - src/crates/jsonschema-py/tests-py/
     requirements:
       run:
         - flask >=2.2.5
@@ -99,9 +106,9 @@ about:
   summary: A high-performance JSON Schema validator for Python
   license: MIT
   license_file:
-    - THIRDPARTY.yml
-    - crates/jsonschema-referencing/LICENSE
-    - crates/jsonschema/LICENSE
+    - dist/THIRDPARTY.yml
+    - dist/crates/jsonschema-referencing/LICENSE
+    - dist/crates/jsonschema/LICENSE
   homepage: https://pypi.org/project/jsonschema-rs
   repository: https://github.com/Stranger6667/jsonschema
 
