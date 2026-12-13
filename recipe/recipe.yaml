@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.65.0"
+  version: "0.66.0"
   python_check_max: "3.15"
   cargo_auditable_wrapper: cargo-auditable-wrapper.${{ "bat" if win else "sh" }}
 
@@ -13,10 +13,10 @@ package:
 source:
   - target_directory: dist
     url: https://files.pythonhosted.org/packages/source/j/jsonschema-rs/jsonschema_rs-${{ version }}.tar.gz
-    sha256: 2e5857a74a8f898614b0748b638a8f9e6efb7469fa6c12760ba1f987ed7c7547
+    sha256: 58b8c2f46574053825fd128d906850e92650c26c4e0b48f605c5fe77b5a86770
   - target_directory: src
     url: https://github.com/Stranger6667/jsonschema/archive/refs/tags/python-v${{ version }}.tar.gz
-    sha256: fa646d73a654d8e517f8eefaa442915dd223be902aa7e60c8695ea836e173f9a
+    sha256: bb1282ad04614df7594645a0d1669262aa5bce1e54935f1f78658348a5677458
 
 build:
   number: 0
