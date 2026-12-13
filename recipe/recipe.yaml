@@ -48,7 +48,7 @@ requirements:
     - cargo-auditable
     - cargo-bundle-licenses
   host:
-    - maturin >=1.0,<2.0
+    - maturin >=1.12,<2.0
     - pip
     - if: is_abi3
       then:
