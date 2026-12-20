@@ -49,20 +49,6 @@ Current build status
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/jsonschema-rs-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_is_abi3true" alt="variant">
                 </a>
               </td>
-            </tr><tr>
-              <td>osx_arm64_is_abi3false</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=25473&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/jsonschema-rs-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_is_abi3false" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_is_abi3true</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=25473&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/jsonschema-rs-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_is_abi3true" alt="variant">
-                </a>
-              </td>
             </tr>
           </tbody>
         </table>
