@@ -38,7 +38,7 @@ SKIPS = [
 if IS_WIN:
     SKIPS += [
         # fails with error -1073741571 (#93)
-        "test_builtin_schemas_work_with_empty_registry",
+        "error_below_many_levels",
     ]
 
 PYTEST_ARGS = [
