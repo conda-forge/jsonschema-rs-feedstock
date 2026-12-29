@@ -8,6 +8,7 @@ from typing import Any
 PYTHON_MIN = os.environ["PYTHON_MIN"]
 SP_DIR = Path(os.environ["SP_DIR"])
 
+IS_WIN = os.name == "nt"
 IS_ABI3 = bool(json.loads(os.environ["IS_ABI3"].lower()))
 ABI3_EXT = "pyd" if os.name == "nt" else "abi3.so"
 
@@ -33,6 +34,12 @@ SKIPS = [
     "codegen",
     "concurrent_mutation_does_not_crash",
 ]
+
+if IS_WIN:
+    SKIPS += [
+        # fails with error -1073741571 (#93)
+        "error_below_many_levels",
+    ]
 
 PYTEST_ARGS = [
     "pytest",

@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.67.0"
+  version: "0.68.0"
   python_check_max: "3.15"
   cargo_auditable_wrapper: cargo-auditable-wrapper.${{ "bat" if win else "sh" }}
 
@@ -13,10 +13,10 @@ package:
 source:
   - target_directory: dist
     url: https://files.pythonhosted.org/packages/source/j/jsonschema-rs/jsonschema_rs-${{ version }}.tar.gz
-    sha256: 5019d138ef38490a432e74806afeda346778d95e740a1b1b884f1bd5dcb39714
+    sha256: a1e7f54a1b0a27ec45a07e778864566393a0fea2bcbd95594a4fbfd8364d373b
   - target_directory: src
     url: https://github.com/Stranger6667/jsonschema/archive/refs/tags/python-v${{ version }}.tar.gz
-    sha256: 742bceedae0310b0fa4ce451705d4f078e8b1c88893ae6456572e907ec15cdc3
+    sha256: a187458d5e2e9ba8f5ad397f349bb393bc1f262aff0182e22248dc71c4826e99
 
 build:
   number: 0
@@ -92,6 +92,7 @@ tests:
         - flask >=2.2.5
         - hypothesis >=6.79.4
         - pytest >=7.4.4
+        - pytest-sugar
         - if: is_abi3
           then:
             - abi3audit
